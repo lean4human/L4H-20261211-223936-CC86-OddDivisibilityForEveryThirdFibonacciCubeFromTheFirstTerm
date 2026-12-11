@@ -24,6 +24,30 @@
           "value": "本题询问从第一项起按步长三取斐波那契数时，能整除所取各项立方和的奇数项数是否有无穷多个。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and one fail the lower bound, and even lengths fail the parity condition. At the lower summation endpoint the index of the Fibonacci term is one.",
+        "correspondence": {
+          "conclusion": "The lengths that divide their respective sums form an infinite set. The length is the divisor, and the sum of cubes is the dividend.",
+          "correspondence": "Set infinitude supplies the outer quantifier, the conjunction enforces the length conditions, the closed finite interval supplies both endpoints, and natural divisibility records the original positive integral mean condition.",
+          "definitions": "The Fibonacci sequence starts at zero and one with the ordinary addition recurrence. For a given length the summand cubes the Fibonacci term indexed by three times the summation index minus two.",
+          "hypotheses": "Lengths are natural numbers greater than one and odd. The index of summation begins at one and ends at the chosen length, inclusive.",
+          "reviewer": "site-review-UB8epH6SNoi6uZCC4zmJFCkPmlWG3GBu33EAiK6f6Vg",
+          "scope": "This entry covers the third individual sum in the remark, the progression beginning at Fibonacci index one. The preceding two sums start at indices three and two, respectively.",
+          "source_statement": "The first arXiv version, page four, Remark One dot Thirteen asks whether infinitely many odd positive lengths above one have the divisibility property. The third sum is specified by part three of Theorem One dot Twelve and by the example at length seven."
+        },
+        "dependencies": "The target imports Mathlib for natural numbers, Fibonacci values, parity, closed finite intervals, finite sums, divisibility and set infinitude.",
+        "domains": "The length, summation index, Fibonacci index and summands are natural numbers. Every relevant Fibonacci index is positive, so natural subtraction agrees with subtraction of integers here.",
+        "evidence": {
+          "audit_sha256": "ff7d98bc2d48d4d5f9711352d99c701c414288a76390f650f539521711161a19",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58a68cd3b24472f99e9594361a9e63381629135b60bd549839af0e68a63db58c"
+        },
+        "nonvacuity": "The paper explicitly gives length seven for the third sum. This gives an admissible instance of membership, while the target asks about infinitely many lengths.",
+        "preparer": "site-publication-8aca4c5f7e0aa5ee214e11e90486c864eb7027f7",
+        "reviewer": "site-review-UB8epH6SNoi6uZCC4zmJFCkPmlWG3GBu33EAiK6f6Vg",
+        "source_sha256": "ebf39787ff7a3d5221bad86f4c233af4d737c21c3c0b0d0ffc691d5610584651",
+        "target_digest": "a3039f018e13c5e1b31d91239cd67b1a6f169015e8e924fd8e568a865a6fa816"
+      },
       "source": {
         "authors": [
           "Sagar Mandal",
@@ -35,7 +59,7 @@
         "revision": "8aca4c5f7e0aa5ee214e11e90486c864eb7027f7",
         "sha256": "ebf39787ff7a3d5221bad86f4c233af4d737c21c3c0b0d0ffc691d5610584651"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a3039f018e13c5e1b31d91239cd67b1a6f169015e8e924fd8e568a865a6fa816"
     }
   }
