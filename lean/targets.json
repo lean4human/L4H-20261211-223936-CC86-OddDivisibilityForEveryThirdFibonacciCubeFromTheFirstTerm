@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223936-CC86-OddDivisibilityForEveryThirdFibonacciCubeFromTheFirstTerm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many odd positive integers $n>1$ that satisfy the following divisibility condition?\n\n$$n \\mid \\sum_{i=1}^{n} F_{3i-2}^{3}$$",
+          "title": "Odd lengths that divide the sum of Fibonacci cubes at step three from the first term",
+          "value": "The question asks whether infinitely many odd lengths divide the sum of the cubes of the selected Fibonacci numbers when the indices start at one and advance by three."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个满足下列整除关系的正奇数 $n>1$？\n\n$$n \\mid \\sum_{i=1}^{n} F_{3i-2}^{3}$$",
+          "title": "能整除斐波那契数立方和的奇数项数（从第一项起，步长为三）",
+          "value": "本题询问从第一项起按步长三取斐波那契数时，能整除所取各项立方和的奇数项数是否有无穷多个。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sagar Mandal",
+          "Mohan"
+        ],
+        "locator": "Page four, Remark One dot Thirteen, the case corresponding to part three of Theorem One dot Twelve",
+        "path": "README.md",
+        "prior_credit": "Sagar Mandal and Mohan posed the infinitude question for the individual sums. They gave seven as an odd length with the stated divisibility for the sum starting at the first Fibonacci number.",
+        "revision": "8aca4c5f7e0aa5ee214e11e90486c864eb7027f7",
+        "sha256": "ebf39787ff7a3d5221bad86f4c233af4d737c21c3c0b0d0ffc691d5610584651"
+      },
+      "state": "preparing",
+      "target_digest": "a3039f018e13c5e1b31d91239cd67b1a6f169015e8e924fd8e568a865a6fa816"
+    }
+  }
 }
