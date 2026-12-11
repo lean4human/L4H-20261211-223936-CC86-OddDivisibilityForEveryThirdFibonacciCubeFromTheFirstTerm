@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many odd positive integers $n>1$ that satisfy the following divisibility condition?",
+      "id": "infinitely-many-odd-lengths",
+      "lean_fragment": "Set.Infinite {n : ℕ | 1 < n ∧ Odd n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci sequence is defined by $F_0=0$, $F_1=1$, and $F_{m+2}=F_{m+1}+F_m$ for every integer $m\\ge 0$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "Nat.fib",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum includes both $i=1$ and $i=n$.",
+      "id": "inclusive-sum-endpoints",
+      "lean_fragment": "Finset.Icc 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n \\mid \\sum_{i=1}^{n} F_{3i-2}^{3}$$",
+      "id": "divisibility-by-the-length",
+      "lean_fragment": "n ∣ (Finset.Icc 1 n).sum (fun i => (Nat.fib (3 * i - 2)) ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8aca4c5f7e0aa5ee214e11e90486c864eb7027f7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for infinitely many odd lengths greater than one for that progression. It uses the standard Fibonacci sequence and includes both endpoints of the sum.",
+      "credit": "Sagar Mandal and Mohan pose the question for the individual sums in Remark One dot Thirteen and give the odd example of length seven for the sum in this entry.",
+      "motivation": "Integral arithmetic means of selected Fibonacci cubes occur exactly when the number of terms divides their sum. The paper establishes an infinite family of even lengths and gives seven as an odd length for the progression starting at the first term with step three.",
+      "statement": "Are there infinitely many odd positive integers $n>1$ that satisfy the following divisibility condition?\n\n$$n \\mid \\sum_{i=1}^{n} F_{3i-2}^{3}$$",
+      "title": "Odd lengths that divide the sum of Fibonacci cubes at step three from the first term"
+    },
+    "zh": {
+      "contribution": "Lean 命题询问该取法是否有无穷多个大于一的奇数项数，使项数整除所取各项的立方和。命题使用标准斐波那契数列，求和计入两个端点。",
+      "credit": "Sagar Mandal 和 Mohan 在备注一点十三中分别对各个和提出无穷性问题，并给出本题所取数列在七项时满足整除条件的例子。",
+      "motivation": "所取斐波那契数的立方和能被项数整除，恰好意味着这些立方的算术平均值为整数。论文给出无穷多个满足条件的偶数项数，并指出从第一项起按步长三取值时，七是一个满足条件的奇数项数。",
+      "statement": "是否存在无穷多个满足下列整除关系的正奇数 $n>1$？\n\n$$n \\mid \\sum_{i=1}^{n} F_{3i-2}^{3}$$",
+      "title": "能整除斐波那契数立方和的奇数项数（从第一项起，步长为三）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223936-CC86-OddDivisibilityForEveryThirdFibonacciCubeFromTheFirstTerm",
+  "review_scope": {
+    "boundary_cases": "Zero and one fail the lower bound, and even lengths fail the parity condition. At the lower summation endpoint the index of the Fibonacci term is one.",
+    "correspondence": {
+      "conclusion": "The lengths that divide their respective sums form an infinite set. The length is the divisor, and the sum of cubes is the dividend.",
+      "correspondence": "Set infinitude supplies the outer quantifier, the conjunction enforces the length conditions, the closed finite interval supplies both endpoints, and natural divisibility records the original positive integral mean condition.",
+      "definitions": "The Fibonacci sequence starts at zero and one with the ordinary addition recurrence. For a given length the summand cubes the Fibonacci term indexed by three times the summation index minus two.",
+      "hypotheses": "Lengths are natural numbers greater than one and odd. The index of summation begins at one and ends at the chosen length, inclusive.",
+      "reviewer": "site-review-UB8epH6SNoi6uZCC4zmJFCkPmlWG3GBu33EAiK6f6Vg",
+      "scope": "This entry covers the third individual sum in the remark, the progression beginning at Fibonacci index one. The preceding two sums start at indices three and two, respectively.",
+      "source_statement": "The first arXiv version, page four, Remark One dot Thirteen asks whether infinitely many odd positive lengths above one have the divisibility property. The third sum is specified by part three of Theorem One dot Twelve and by the example at length seven."
+    },
+    "dependencies": "The target imports Mathlib for natural numbers, Fibonacci values, parity, closed finite intervals, finite sums, divisibility and set infinitude.",
+    "domains": "The length, summation index, Fibonacci index and summands are natural numbers. Every relevant Fibonacci index is positive, so natural subtraction agrees with subtraction of integers here.",
+    "nonvacuity": "The paper explicitly gives length seven for the third sum. This gives an admissible instance of membership, while the target asks about infinitely many lengths.",
+    "preparer": "site-publication-8aca4c5f7e0aa5ee214e11e90486c864eb7027f7",
+    "reviewer": "site-review-UB8epH6SNoi6uZCC4zmJFCkPmlWG3GBu33EAiK6f6Vg",
+    "source_sha256": "ebf39787ff7a3d5221bad86f4c233af4d737c21c3c0b0d0ffc691d5610584651",
+    "target_digest": "a3039f018e13c5e1b31d91239cd67b1a6f169015e8e924fd8e568a865a6fa816"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sagar Mandal",
+      "Mohan"
+    ],
+    "locator": "Page four, Remark One dot Thirteen, the case corresponding to part three of Theorem One dot Twelve",
+    "path": "README.md",
+    "prior_credit": "Sagar Mandal and Mohan posed the infinitude question for the individual sums. They gave seven as an odd length with the stated divisibility for the sum starting at the first Fibonacci number.",
+    "revision": "8aca4c5f7e0aa5ee214e11e90486c864eb7027f7",
+    "sha256": "ebf39787ff7a3d5221bad86f4c233af4d737c21c3c0b0d0ffc691d5610584651"
+  },
+  "source_digest": "ebf39787ff7a3d5221bad86f4c233af4d737c21c3c0b0d0ffc691d5610584651",
+  "sources": {
+    "README.md": {
+      "sha256": "ebf39787ff7a3d5221bad86f4c233af4d737c21c3c0b0d0ffc691d5610584651"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {n : ℕ | 1 < n ∧ Odd n ∧\n    n ∣ (Finset.Icc 1 n).sum (fun i => (Nat.fib (3 * i - 2)) ^ 3)}\n",
+    "state": "preparing",
+    "target_digest": "a3039f018e13c5e1b31d91239cd67b1a6f169015e8e924fd8e568a865a6fa816"
+  },
+  "target_id": "proposition"
+}
